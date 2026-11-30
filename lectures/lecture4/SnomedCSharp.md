@@ -15,7 +15,9 @@ title: SNOMED CT with C#
 
 Use C# to search and browse a local SNOMED CT terminology server.
 
-The demo combines Snowstorm, a .NET Minimal API, a generated C# API client and a Blazor browser.
+The demo combines Snowstorm, a .NET Minimal API, generated C# clients and a Blazor browser.
+
+Read the [original lecture notes](https://toreaurstad.blogspot.com/2026/11/snowstorm-snomed-c-minimalapi-and.html) for the full source walkthrough.
 
 <div class="lecture-pager">
   <a href="../lecture3/Snowstorm-Verify.html">&larr; Lecture 3</a>

@@ -19,31 +19,33 @@ Requirements:
 - Docker Desktop
 - An imported SNOMED CT RF2 release in Snowstorm
 
-Clone the demo and start its server:
+If you have not imported terminology data yet, follow [Lecture 3](../lecture3/Snowstorm.html) first. Clone the [demo repository](https://github.com/toreaurstadboss/Snowstorm.Snowmed.CSharp), then start Snowstorm from its `Server` folder:
 
 ```powershell
 git clone https://github.com/toreaurstadboss/Snowstorm.Snowmed.CSharp.git
 Set-Location Snowstorm.Snowmed.CSharp\Server
-docker compose up
+docker compose up -d
 ```
 
-Start the Minimal API and Blazor app in separate terminals:
+From the repository root, start the Minimal API:
 
 ```powershell
 dotnet run --project Client\Snowstorm.Snomed.Csharp.MinimalApi --launch-profile https
 ```
 
+In another terminal, start the Blazor app:
+
 ```powershell
 dotnet run --project Client\Snowstorm.Snomed.Csharp.DemoClient.Blazor --launch-profile https
 ```
 
-Trust the local development certificate if .NET requests it:
+If needed, trust the ASP.NET Core development certificate for the current Windows user:
 
 ```powershell
 dotnet dev-certs https --trust
 ```
 
-Open the Blazor app at `https://localhost:7139`. If the API runs elsewhere, update `client-settings.json` in the Blazor project.
+Open the Blazor app at `https://localhost:7028`. The browser calls the Minimal API at `https://localhost:7130`; this URL is configured in the Blazor project's `wwwroot\client-settings.json`. Keep the API's configured CORS origins aligned with the browser origin if you change the ports.
 
 <div class="lecture-pager">
   <a href="SnomedCSharp-Architecture.html">&larr; Architecture</a>

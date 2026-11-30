@@ -12,3 +12,4 @@ header_pages:
   - lectures/lecture1/ProgrammaticMcpDemo.md
   - lectures/lecture2/ApiResultMonad.md
   - lectures/lecture3/Snowstorm.md
+  - lectures/lecture4/SnomedCSharp.md

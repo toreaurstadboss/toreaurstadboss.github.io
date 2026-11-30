@@ -29,46 +29,16 @@ The details view identifies the preferred term and shows related descriptions.
 
 ![SNOMED CT concept details view](../../assets/images/lecture4/04-search-details.png)
 
-The ancestor context then lets you explore parent and child concepts in the hierarchy.
+The hierarchy view lets you explore related concepts, including parents, ancestors and descendants.
 
 ![SNOMED CT ancestor concept tree](../../assets/images/lecture4/05-concept-tree.png)
 
-The Blazor method of interest validates the search key, then chooses ID lookup or text search:
-
-```csharp
-private async Task SearchSnomed()
-{
-    var searchTerm = Model.SearchKey?.Trim();
-    if (string.IsNullOrEmpty(searchTerm) || searchTerm.Length < 3)
-        return;
-
-    if (long.TryParse(searchTerm, out _))
-    {
-        var concept = await SnowstormApiClient.GetConceptByIdAsync(searchTerm);
-        Model.SearchResults = [new() {
-            ConceptId = concept.ConceptId,
-            ConceptTerm = concept.Name
-        }];
-    }
-    else
-    {
-        var concepts = await SnowstormApiClient.SearchConceptsAsync(searchTerm);
-        Model.SearchResults = concepts
-            .Select(concept => new HomeModel.HomeResponseModel
-            {
-                ConceptId = concept.ConceptId,
-                ConceptTerm = concept.Name
-            })
-            .ToList();
-    }
-}
-```
+Selecting a result loads its descriptions and descendant concepts through the generated Minimal API client. The UI presents search results and concept details in separate tabs.
 
 ## Next steps
 
 - Add pagination and a search timeout.
-- Configure CORS for deployed browser origins.
-- Cache repeated concept lookups.
+- Configure CORS with exact browser origins for deployments.
 - Add tests around API endpoint mappings and generated-client registration.
 
 <div class="lecture-pager">

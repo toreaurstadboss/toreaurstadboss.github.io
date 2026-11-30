@@ -13,35 +13,39 @@ title: SNOMED CT with C# - Minimal API
 
 # Minimal API
 
-The Minimal API uses a generated Snowstorm C# client instead of duplicating Snowstorm HTTP calls. Endpoint mappings add focused operations such as concept search and concept lookup.
+The Minimal API exposes these concept operations:
 
-One representative method calls the generated Snowstorm client and maps the result:
+- `GET /api/concepts?term=diabetes` searches active concepts.
+- `GET /api/concepts/{conceptId}` looks up one concept by identifier.
+- `GET /api/concepts/{conceptId}/descriptions` returns descriptions, including synonyms.
+- `GET /api/concepts/{conceptId}/parents`, `/ancestors` and `/descendants` return hierarchy data.
+
+The routes delegate common query validation to `IEndpointUtil`. This method returns a typed `400 Bad Request` when the query is empty, otherwise it awaits the supplied search and returns `200 OK`:
 
 ```csharp
-internal static async Task<IReadOnlyList<ConceptResponse>> SearchConceptsAsync(
-    ISnowstormClient client,
-    string branch,
-    string term,
+public async Task<Results<Ok<IReadOnlyList<T>>, BadRequest<string>>> GetListAsync<T>(
+    string? term,
+    Func<string, CancellationToken, Task<IReadOnlyList<T>>> searchAsync,
     CancellationToken cancellationToken)
 {
-    var result = await client.FindConceptsAsync(
-        branch,
-        term: term,
-        activeFilter: true,
-        limit: 100,
-        accept_Language: "en",
-        cancellationToken);
+    ArgumentNullException.ThrowIfNull(searchAsync);
 
-    return result.Items
-        .Select(item => new ConceptResponse(item.Pt.Term, item.ConceptId))
-        .OrderBy(concept => concept.Name)
-        .ToArray();
+    if (string.IsNullOrWhiteSpace(term))
+    {
+        return TypedResults.BadRequest(
+            "A search term must be provided in the 'term' query parameter.");
+    }
+
+    var results = await searchAsync(term, cancellationToken);
+    return TypedResults.Ok(results);
 }
 ```
 
-`GET https://localhost:7130/api/concepts?term=diabetes` returns names and IDs such as `Diabetes mellitus` / `73211009`.
+`GET https://localhost:7130/api/concepts?term=diabetes` returns concept names and identifiers, for example `Diabetes mellitus` / `73211009`.
 
-Keep generated files generated. Put reusable endpoint behavior in endpoint utilities and keep concept-specific behavior in the endpoint mapping.
+`ConceptEndpointsImplementation` calls the generated `ISnowstormClient` methods and maps results to API response records. Some concept results arrive as `JsonElement`, so the implementation deserializes them to `ConceptMini` before mapping. Treat `Snowstormclient.cs` as generated code; add endpoint behavior to the mappings, not to the generated client.
+
+The Blazor project uses a separate generated client for this Minimal API. That client is generated from the API's OpenAPI document; it does not call Snowstorm directly.
 
 The demo repository contains the generated upstream client, API project, generated API client and integration tests:
 
