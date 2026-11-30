@@ -11,9 +11,23 @@ title: SNOMED CT with C# - Overview
   <a href="SnomedCSharp-Blazor.html">5. Blazor Browser</a>
 </div>
 
-# Overview
+# Overview - Introduction about Snomed CT standard
 
-> **Polyhierarchy:** A SNOMED CT concept can have multiple direct parents, giving it multiple paths to its ancestors. Its `IS-A` relationships are not a single-parent tree.
+CT = Clinical Terms.
+
+One important note about <b>Polyhierarhcy</b> concerning <i>Snomed CT codes</i>. 
+
+## Polyhierarhcy
+ A SNOMED CT concept can have multiple direct parents, giving it multiple paths to its ancestors. Its `IS-A` relationships are not a single-parent tree.
+
+##  Example Diabetes mellitus type 2
+We see that Diabetes mellitus type 2 is a Clinical Finding, it is a Disease, it is a Disorder by body site and it is a Disorder of metabolism and so on. The Snomed Clinical Terms (CT) is an international standard covering medical terms in a polyhierarchical structure. 
+
+### Usage of Snomed CT terminology in EPJ worldwide
+
+The SNOMED CT terminology is used in electronic health records (EHRs) and other healthcare applications to ensure consistent and accurate representation of clinical information.
+
+ ![Sample poly hierarchy example - Diabetes melltius type 2](overviewpolyhierarchy.png)
 
 This lecture follows the demo in the [original notes](https://toreaurstad.blogspot.com/2026/11/snowstorm-snomed-c-minimalapi-and.html). It builds a browser experience on top of the local Snowstorm server:
 
