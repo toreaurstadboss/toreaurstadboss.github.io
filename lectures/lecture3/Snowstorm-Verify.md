@@ -27,9 +27,9 @@ A response with terminology data confirms the server can read the imported conte
 
 Press `Ctrl+C` in the Compose terminal, or run `docker compose down` from the `Server` folder. The Elasticsearch named volume preserves imported data; do **not** use `docker compose down -v` unless you intend to delete it.
 
-## Later: a C# client
+## Next: a C# client
 
-A future lecture can build a C# client for concept lookup and search. Snowstorm also exposes a [FHIR terminology API](https://github.com/IHTSDO/snowstorm/blob/master/docs/using-the-fhir-api.md), worth considering alongside its specialist SNOMED CT API.
+Continue with [Lecture 4 - SNOMED CT with C#](../lecture4/SnomedCSharp.html) to call Snowstorm from a Minimal API and browse terminology in Blazor. Snowstorm also exposes a [FHIR terminology API](https://github.com/IHTSDO/snowstorm/blob/master/docs/using-the-fhir-api.md), worth considering alongside its specialist SNOMED CT API.
 
 <div class="lecture-pager">
   <a href="Snowstorm-Import.html">&larr; Import RF2</a>
